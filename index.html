@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estate &amp; Relic Co. | Vintage Finds &amp; Collectables — Canvey Island</title>
+<meta name="description" content="Estate & Relic Co. — genuine vintage collectables, militaria and curiosities rescued from house clearances across Essex. Every piece has a history.">
+
+<!--
+  CONCEPT DEMO NOTICE
+  This is a placeholder concept build for a second, separate business idea (reselling notable items
+  found during house clearances) discussed with the client. Product names, prices and stock shown are
+  ILLUSTRATIVE PLACEHOLDERS ONLY — no real items, images or inventory. Styled in a similar category/genre
+  to a UK collectables retailer the client referenced as inspiration (militaria, fantasy/historic blades,
+  decor), but built with original placeholder copy and CSS/emoji-based imagery — no third-party product
+  photography, logos or copy have been copied. Brand name "Estate & Relic Co." is a working placeholder
+  pending the client's actual chosen brand name.
+-->
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+  :root{
+    --bg:#0d0d0f;
+    --surface:#17171b;
+    --surface-2:#1f1f24;
+    --line:#2a2a30;
+    --gold:#c9a24b;
+    --gold-light:#e0bd72;
+    --gold-dark:#9c7a34;
+    --oxblood:#8a3232;
+    --oxblood-light:#b34848;
+    --text:#ececeb;
+    --muted:#9a9aa2;
+  }
+  *,*::before,*::after{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+  }
+  img{max-width:100%;display:block;}
+  a{color:inherit;}
+  button{font-family:inherit;}
+  .wrap{max-width:1200px;margin:0 auto;padding:0 20px;}
+  h1,h2,h3{font-family:"Cinzel",serif;}
+  .eyebrow{text-transform:uppercase;letter-spacing:2px;font-size:11px;font-weight:700;color:var(--gold);margin-bottom:10px;display:block;}
+
+  /* Demo banner */
+  .demo-banner{background:var(--oxblood);color:#fff;font-size:12.5px;font-weight:600;text-align:center;padding:8px 16px;}
+
+  /* Header */
+  header.main{background:rgba(13,13,15,0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60;}
+  header.main .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;gap:16px;}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;}
+  .logo .mark{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Cinzel",serif;font-weight:600;font-size:14px;}
+  .logo .name{font-family:"Cinzel",serif;font-weight:600;font-size:16px;letter-spacing:0.3px;white-space:nowrap;}
+  .logo .name small{display:block;font-family:"Inter",sans-serif;font-weight:500;font-size:9.5px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
+
+  nav.links{display:flex;gap:28px;font-size:13.5px;font-weight:600;letter-spacing:0.3px;}
+  nav.links a{text-decoration:none;color:var(--text);opacity:0.85;transition:opacity .2s,color .2s;}
+  nav.links a:hover{opacity:1;color:var(--gold-light);}
+
+  .header-actions{display:flex;align-items:center;gap:14px;flex-shrink:0;}
+  .cart-btn{position:relative;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:3px;}
+  .cart-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;}
+  .cart-badge{position:absolute;top:-7px;right:-7px;background:var(--gold);color:#1a1204;font-size:10.5px;font-weight:800;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
+
+  .menu-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:3px;align-items:center;justify-content:center;cursor:pointer;}
+  .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{content:"";display:block;width:16px;height:2px;background:var(--text);position:relative;transition:transform .2s,opacity .2s;}
+  .menu-toggle span::before{position:absolute;top:-6px;}
+  .menu-toggle span::after{position:absolute;top:6px;}
+  .menu-toggle[aria-expanded="true"] span{background:transparent;}
+  .menu-toggle[aria-expanded="true"] span::before{transform:translateY(6px) rotate(45deg);}
+  .menu-toggle[aria-expanded="true"] span::after{transform:translateY(-6px) rotate(-45deg);}
+
+  @media (max-width:900px){
+    nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;gap:0;border-bottom:1px solid var(--line);}
+    nav.links.mobile-open{display:flex;}
+    nav.links a{padding:16px 20px;border-bottom:1px solid var(--line);opacity:1;}
+    header.main .wrap{position:relative;}
+    .menu-toggle{display:inline-flex;}
+  }
+  @media (max-width:480px){
+    header.main .wrap{padding:12px 16px;}
+    .logo .name{font-size:14px;}
+  }
+
+  /* Hero */
+  .hero{position:relative;padding:80px 0 90px;text-align:center;overflow:hidden;
+    background:radial-gradient(ellipse at 50% -10%, rgba(201,162,75,0.14), transparent 55%), var(--bg);
+    border-bottom:1px solid var(--line);
+  }
+  .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.2;margin:0 0 18px;font-weight:600;color:#fff;}
+  .hero h1 em{font-style:normal;color:var(--gold-light);}
+  .hero p{color:var(--muted);max-width:560px;margin:0 auto 30px;font-size:16px;}
+  .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 26px;font-weight:700;font-size:14px;letter-spacing:0.3px;text-decoration:none;border-radius:2px;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,transform .15s;}
+  .btn:hover{transform:translateY(-1px);}
+  .btn-primary{background:var(--gold);color:#1a1204;}
+  .btn-primary:hover{background:var(--gold-light);}
+  .btn-ghost{border-color:var(--line);color:#fff;background:transparent;}
+  .btn-ghost:hover{background:var(--surface);}
+
+  /* Category strip */
+  .cat-strip{padding:44px 0;border-bottom:1px solid var(--line);}
+  .cat-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;}
+  @media (max-width:900px){ .cat-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:560px){ .cat-grid{grid-template-columns:repeat(2,1fr);} }
+  .cat-card{
+    background:var(--surface);border:1px solid var(--line);border-radius:4px;padding:22px 14px;text-align:center;
+    cursor:pointer;transition:border-color .2s,background .2s;font-size:13px;font-weight:600;
+  }
+  .cat-card:hover, .cat-card.active{border-color:var(--gold);background:var(--surface-2);}
+  .cat-card .ic{font-size:26px;margin-bottom:10px;}
+
+  /* Shop section */
+  section{padding:64px 0;}
+  .section-head{max-width:640px;margin:0 auto 36px;text-align:center;}
+  .section-head h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px;font-weight:600;color:#fff;}
+  .section-head p{color:var(--muted);margin:0;font-size:14.5px;}
+
+  .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
+  @media (max-width:1040px){ .product-grid{grid-template-columns:repeat(3,1fr);} }
+  @media (max-width:760px){ .product-grid{grid-template-columns:repeat(2,1fr);} }
+  @media (max-width:480px){ .product-grid{grid-template-columns:1fr;} }
+
+  .product-card{background:var(--surface);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:border-color .2s,transform .2s;display:flex;flex-direction:column;}
+  .product-card:hover{border-color:var(--gold-dark);transform:translateY(-3px);}
+  .product-img{
+    aspect-ratio:1/1;background:linear-gradient(145deg,var(--surface-2),var(--bg));
+    display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;
+  }
+  .product-img .clearance-tag{position:absolute;top:10px;left:10px;background:var(--oxblood);color:#fff;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;padding:4px 9px;border-radius:20px;}
+  .product-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1;}
+  .product-cat{font-size:10.5px;color:var(--gold);text-transform:uppercase;letter-spacing:0.8px;font-weight:700;margin-bottom:6px;}
+  .product-body h3{font-family:"Inter",sans-serif;font-size:14.5px;font-weight:700;margin:0 0 10px;color:var(--text);flex:1;}
+  .product-price{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;}
+  .product-price .now{font-family:"Cinzel",serif;font-size:17px;font-weight:600;color:#fff;}
+  .product-price .was{font-size:12.5px;color:var(--muted);text-decoration:line-through;}
+  .add-btn{
+    width:100%;background:transparent;border:1px solid var(--gold);color:var(--gold-light);font-weight:700;
+    font-size:12.5px;letter-spacing:0.4px;text-transform:uppercase;padding:10px;border-radius:2px;cursor:pointer;transition:background .2s,color .2s;
+  }
+  .add-btn:hover{background:var(--gold);color:#1a1204;}
+  .add-btn.added{background:var(--gold);color:#1a1204;}
+
+  /* Filter bar */
+  .filter-bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:36px;}
+  .filter-chip{background:var(--surface);border:1px solid var(--line);color:var(--muted);font-size:12.5px;font-weight:600;padding:8px 16px;border-radius:20px;cursor:pointer;transition:border-color .2s,color .2s,background .2s;}
+  .filter-chip:hover{color:var(--text);}
+  .filter-chip.active{background:var(--gold);border-color:var(--gold);color:#1a1204;}
+
+  /* Story */
+  .story-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+  @media (max-width:860px){ .story-wrap{grid-template-columns:1fr;} }
+  .story-copy h2{font-size:clamp(24px,3vw,30px);margin:0 0 14px;font-weight:600;color:#fff;}
+  .story-copy p{color:var(--muted);font-size:15px;margin:0 0 14px;}
+  .story-visual{
+    background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:40px;text-align:center;font-size:64px;
+  }
+
+  /* Sell to us */
+  .sell-wrap{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;}
+  @media (max-width:860px){ .sell-wrap{grid-template-columns:1fr;padding:28px;} }
+  .sell-copy h2{font-size:24px;margin:0 0 12px;font-weight:600;color:#fff;}
+  .sell-copy p{color:var(--muted);font-size:14.5px;margin:0;}
+  .sell-form label{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin-bottom:6px;}
+  .sell-form .field{margin-bottom:14px;}
+  .sell-form input, .sell-form textarea{
+    width:100%;border:1px solid var(--line);background:var(--bg);color:var(--text);padding:11px 13px;font-size:14px;font-family:inherit;border-radius:3px;
+  }
+  .sell-form input:focus, .sell-form textarea:focus{outline:1px solid var(--gold);}
+  .sell-form button{width:100%;background:var(--gold);color:#1a1204;border:none;padding:13px;font-weight:700;font-size:14px;cursor:pointer;border-radius:3px;margin-top:4px;}
+  .sell-form button:hover{background:var(--gold-light);}
+
+  /* Footer */
+  footer{background:#000;color:#8a8a92;padding:44px 0 24px;font-size:13px;border-top:1px solid var(--line);}
+  .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:28px;}
+  @media (max-width:760px){ .foot-grid{grid-template-columns:1fr;gap:24px;} }
+  footer h4{color:#fff;font-family:"Cinzel",serif;font-size:13px;letter-spacing:0.5px;margin:0 0 14px;font-weight:600;}
+  footer ul{list-style:none;padding:0;margin:0;}
+  footer li{margin-bottom:8px;}
+  footer a{text-decoration:none;color:#b5b5bb;}
+  footer a:hover{color:var(--gold-light);}
+  .social-icons{display:flex;gap:10px;margin-top:14px;}
+  .social-icons a{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s;}
+  .social-icons a:hover{background:var(--gold);border-color:var(--gold);color:#1a1204;}
+  .social-icons svg{width:15px;height:15px;fill:currentColor;}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:#65656b;text-align:center;}
+
+  /* Cart drawer */
+  .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s;}
+  .cart-overlay.open{opacity:1;pointer-events:auto;}
+  .cart-drawer{
+    position:fixed;top:0;right:0;bottom:0;width:380px;max-width:92vw;background:var(--surface);z-index:91;
+    transform:translateX(100%);transition:transform .3s ease;display:flex;flex-direction:column;border-left:1px solid var(--line);
+  }
+  .cart-drawer.open{transform:translateX(0);}
+  .cart-head{display:flex;justify-content:space-between;align-items:center;padding:20px;border-bottom:1px solid var(--line);}
+  .cart-head h3{margin:0;font-family:"Cinzel",serif;font-size:16px;}
+  .cart-close{background:none;border:none;color:var(--text);font-size:20px;cursor:pointer;}
+  .cart-items{flex:1;overflow-y:auto;padding:16px 20px;}
+  .cart-empty{color:var(--muted);font-size:14px;text-align:center;padding:40px 0;}
+  .cart-line{display:flex;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);}
+  .cart-line .ic{width:44px;height:44px;background:var(--surface-2);border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:20px;flex-shrink:0;}
+  .cart-line .info{flex:1;}
+  .cart-line .info .n{font-size:13.5px;font-weight:700;}
+  .cart-line .info .p{font-size:12.5px;color:var(--muted);}
+  .cart-line .qty{display:flex;align-items:center;gap:8px;}
+  .cart-line .qty button{width:22px;height:22px;background:var(--surface-2);border:1px solid var(--line);color:var(--text);border-radius:3px;cursor:pointer;font-size:13px;line-height:1;}
+  .cart-foot{padding:20px;border-top:1px solid var(--line);}
+  .cart-foot .subtotal{display:flex;justify-content:space-between;font-size:15px;font-weight:700;margin-bottom:14px;}
+  .cart-foot .checkout-btn{width:100%;background:var(--gold);color:#1a1204;border:none;padding:14px;font-weight:700;font-size:14.5px;cursor:pointer;border-radius:3px;}
+  .cart-foot .checkout-btn:hover{background:var(--gold-light);}
+  .cart-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px;}
+</style>
+</head>
+<body>
+
+  <div class="demo-banner">CONCEPT DEMO — placeholder items shown for design purposes, not a live shop yet</div>
+
+  <header class="main">
+    <div class="wrap">
+      <a href="#top" class="logo">
+        <span class="mark">ER</span>
+        <span class="name">Estate &amp; Relic Co.<small>Canvey Island · Vintage Finds</small></span>
+      </a>
+      <nav class="links" id="mobile-nav">
+        <a href="#shop">Shop</a>
+        <a href="#story">Our Story</a>
+        <a href="#sell">Sell to Us</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <button class="cart-btn" id="cart-btn" aria-label="Open cart">
+          <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
+          <span class="cart-badge" id="cart-badge">0</span>
+        </button>
+        <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span></span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero" id="top" style="padding-top:64px;padding-bottom:70px;">
+    <div class="wrap">
+      <span class="eyebrow">Canvey Island &amp; South Essex</span>
+      <h1>Every Piece Has <em>Already Lived a Life</em>.</h1>
+      <p>Genuine vintage collectables, militaria replicas, decor and curiosities — rescued during house clearances across Essex and given a second home instead of a skip.</p>
+      <div class="hero-ctas">
+        <a href="#shop" class="btn btn-primary">Browse the Collection</a>
+        <a href="#sell" class="btn btn-ghost">Sell an Item to Us</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="cat-strip">
+    <div class="wrap">
+      <div class="cat-grid">
+        <div class="cat-card" data-filter="blades"><div class="ic">⚔️</div>Militaria &amp; Blades</div>
+        <div class="cat-card" data-filter="decor"><div class="ic">🕰️</div>Vintage Decor</div>
+        <div class="cat-card" data-filter="coins"><div class="ic">🪙</div>Coins &amp; Medals</div>
+        <div class="cat-card" data-filter="retro"><div class="ic">🤖</div>Retro Games &amp; Toys</div>
+        <div class="cat-card" data-filter="clearance"><div class="ic">🏷️</div>Clearance Finds</div>
+      </div>
+    </div>
+  </div>
+
+  <section id="shop">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">The Collection</span>
+        <h2>Latest Finds</h2>
+        <p>A small, ever-changing selection — once it's gone, it's gone. All placeholder items shown for demo purposes.</p>
+      </div>
+
+      <div class="filter-bar" id="filter-bar">
+        <button class="filter-chip active" data-filter="all">All Items</button>
+        <button class="filter-chip" data-filter="blades">Militaria &amp; Blades</button>
+        <button class="filter-chip" data-filter="decor">Vintage Decor</button>
+        <button class="filter-chip" data-filter="coins">Coins &amp; Medals</button>
+        <button class="filter-chip" data-filter="retro">Retro Games &amp; Toys</button>
+        <button class="filter-chip" data-filter="clearance">Clearance</button>
+      </div>
+
+      <div class="product-grid" id="product-grid">
+
+        <div class="product-card" data-cat="blades">
+          <div class="product-img">⚔️</div>
+          <div class="product-body">
+            <div class="product-cat">Militaria &amp; Blades</div>
+            <h3>Ceremonial Officer's Dress Sword</h3>
+            <div class="product-price"><span class="now">£145.00</span></div>
+            <button class="add-btn" data-name="Ceremonial Officer's Dress Sword" data-price="145.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="blades">
+          <div class="product-img">🗡️</div>
+          <div class="product-body">
+            <div class="product-cat">Militaria &amp; Blades</div>
+            <h3>Victorian-Style Cavalry Sabre (Replica)</h3>
+            <div class="product-price"><span class="now">£189.00</span></div>
+            <button class="add-btn" data-name="Victorian-Style Cavalry Sabre (Replica)" data-price="189.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="blades clearance">
+          <div class="product-img">🔪<span class="clearance-tag">Sale</span></div>
+          <div class="product-body">
+            <div class="product-cat">Militaria &amp; Blades</div>
+            <h3>WWII-Era Trench Dagger (Replica)</h3>
+            <div class="product-price"><span class="now">£59.00</span><span class="was">£79.00</span></div>
+            <button class="add-btn" data-name="WWII-Era Trench Dagger (Replica)" data-price="59.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="blades">
+          <div class="product-img">🎴</div>
+          <div class="product-body">
+            <div class="product-cat">Militaria &amp; Blades</div>
+            <h3>Ornamental Katana Display Set</h3>
+            <div class="product-price"><span class="now">£95.00</span></div>
+            <button class="add-btn" data-name="Ornamental Katana Display Set" data-price="95.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="decor">
+          <div class="product-img">🧭</div>
+          <div class="product-body">
+            <div class="product-cat">Vintage Decor</div>
+            <h3>Brass Ship's Compass</h3>
+            <div class="product-price"><span class="now">£48.00</span></div>
+            <button class="add-btn" data-name="Brass Ship's Compass" data-price="48.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="decor">
+          <div class="product-img">🕰️</div>
+          <div class="product-body">
+            <div class="product-cat">Vintage Decor</div>
+            <h3>Art Deco Mantel Clock</h3>
+            <div class="product-price"><span class="now">£110.00</span></div>
+            <button class="add-btn" data-name="Art Deco Mantel Clock" data-price="110.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="decor clearance">
+          <div class="product-img">📚<span class="clearance-tag">Sale</span></div>
+          <div class="product-body">
+            <div class="product-cat">Vintage Decor</div>
+            <h3>Hand-Carved Oak Bookends (Pair)</h3>
+            <div class="product-price"><span class="now">£22.00</span><span class="was">£32.00</span></div>
+            <button class="add-btn" data-name="Hand-Carved Oak Bookends (Pair)" data-price="22.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="decor">
+          <div class="product-img">🚪</div>
+          <div class="product-body">
+            <div class="product-cat">Vintage Decor</div>
+            <h3>Victorian Cast-Iron Doorstop</h3>
+            <div class="product-price"><span class="now">£24.00</span></div>
+            <button class="add-btn" data-name="Victorian Cast-Iron Doorstop" data-price="24.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="coins">
+          <div class="product-img">🪙</div>
+          <div class="product-body">
+            <div class="product-cat">Coins &amp; Medals</div>
+            <h3>Pre-Decimal Coin Collection Set</h3>
+            <div class="product-price"><span class="now">£65.00</span></div>
+            <button class="add-btn" data-name="Pre-Decimal Coin Collection Set" data-price="65.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="coins">
+          <div class="product-img">🎖️</div>
+          <div class="product-body">
+            <div class="product-cat">Coins &amp; Medals</div>
+            <h3>WWI Service Medal (Replica)</h3>
+            <div class="product-price"><span class="now">£42.00</span></div>
+            <button class="add-btn" data-name="WWI Service Medal (Replica)" data-price="42.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="retro">
+          <div class="product-img">🤖</div>
+          <div class="product-body">
+            <div class="product-cat">Retro Games &amp; Toys</div>
+            <h3>Boxed 1980s Tin Robot</h3>
+            <div class="product-price"><span class="now">£58.00</span></div>
+            <button class="add-btn" data-name="Boxed 1980s Tin Robot" data-price="58.00">Add to Cart</button>
+          </div>
+        </div>
+
+        <div class="product-card" data-cat="retro clearance">
+          <div class="product-img">🚗<span class="clearance-tag">Sale</span></div>
+          <div class="product-body">
+            <div class="product-cat">Retro Games &amp; Toys</div>
+            <h3>Classic Die-Cast Model Car Set</h3>
+            <div class="product-price"><span class="now">£28.00</span><span class="was">£36.00</span></div>
+            <button class="add-btn" data-name="Classic Die-Cast Model Car Set" data-price="28.00">Add to Cart</button>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="story" style="background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+    <div class="wrap story-wrap">
+      <div class="story-visual">🗝️</div>
+      <div class="story-copy">
+        <span class="eyebrow">Our Story</span>
+        <h2>Rescued, Not Wasted</h2>
+        <p>Estate &amp; Relic Co. grew out of years spent clearing houses across Canvey Island and South Essex. Every clearance turns up things too good for the skip — militaria, decor, coins, toys and curiosities with real history behind them.</p>
+        <p>Instead of letting them go to waste, we give the best finds a second life — and a fair price, whether you're buying or selling.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="sell">
+    <div class="wrap">
+      <div class="sell-wrap">
+        <div class="sell-copy">
+          <span class="eyebrow">Have Something to Sell?</span>
+          <h2>Sell Your Item to Us</h2>
+          <p>Militaria, vintage decor, coins, toys or curiosities — tell us what you've got and we'll get back to you with a fair offer. No obligation.</p>
+        </div>
+        <form class="sell-form">
+          <div class="field"><label>Name</label><input type="text" placeholder="Your name" required></div>
+          <div class="field"><label>Phone or Email</label><input type="text" placeholder="Best way to reach you" required></div>
+          <div class="field"><label>Item Description</label><textarea rows="4" placeholder="Tell us what you'd like to sell"></textarea></div>
+          <button type="submit">Send Enquiry →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer id="contact">
+    <div class="wrap">
+      <div class="foot-grid">
+        <div>
+          <h4>Estate &amp; Relic Co.</h4>
+          <p>Canvey Island, Essex</p>
+          <p>Placeholder brand name — pending final choice</p>
+          <div class="social-icons">
+            <a href="#" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M22 12a10 10 0 1 0-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0 0 22 12"/></svg></a>
+            <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24"><path d="M12 2c2.7 0 3.1 0 4.1.1 1.1 0 1.8.2 2.3.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.5.4 1.2.4 2.3.1 1 .1 1.4.1 4.1s0 3.1-.1 4.1c0 1.1-.2 1.8-.4 2.3-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.5.2-1.2.4-2.3.4-1 .1-1.4.1-4.1.1s-3.1 0-4.1-.1c-1.1 0-1.8-.2-2.3-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.5-.4-1.2-.4-2.3C2 15.1 2 14.7 2 12s0-3.1.1-4.1c0-1.1.2-1.8.4-2.3.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.5-.2 1.2-.4 2.3-.4C9.9 2 10.3 2 12 2m0 1.8c-2.6 0-3 0-4 .1-.9 0-1.4.2-1.7.3-.4.2-.7.3-1 .6-.3.3-.5.6-.6 1-.1.3-.3.8-.3 1.7-.1 1-.1 1.4-.1 4s0 3 .1 4c0 .9.2 1.4.3 1.7.2.4.3.7.6 1 .3.3.6.5 1 .6.3.1.8.3 1.7.3 1 .1 1.4.1 4 .1s3 0 4-.1c.9 0 1.4-.2 1.7-.3.4-.2.7-.3 1-.6.3-.3.5-.6.6-1 .1-.3.3-.8.3-1.7.1-1 .1-1.4.1-4s0-3-.1-4c0-.9-.2-1.4-.3-1.7-.2-.4-.3-.7-.6-1-.3-.3-.6-.5-1-.6-.3-.1-.8-.3-1.7-.3-1-.1-1.4-.1-4-.1M12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10m0 1.8a3.2 3.2 0 1 0 0 6.4 3.2 3.2 0 0 0 0-6.4m5.2-2a1.2 1.2 0 1 1 0 2.4 1.2 1.2 0 0 1 0-2.4"/></svg></a>
+            <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24"><path d="M16.6 2h-3.3v14.2c0 1.5-1.2 2.7-2.7 2.7a2.7 2.7 0 0 1-2.7-2.7 2.7 2.7 0 0 1 2.7-2.7c.3 0 .6 0 .9.1v-3.4a6 6 0 0 0-.9-.1A6 6 0 0 0 4.6 16.2a6 6 0 0 0 6 6 6 6 0 0 0 6-6V8.6a8.2 8.2 0 0 0 4.8 1.5V6.8a4.9 4.9 0 0 1-4.8-4.8"/></svg></a>
+          </div>
+        </div>
+        <div>
+          <h4>Shop</h4>
+          <ul>
+            <li><a href="#shop">Browse Collection</a></li>
+            <li><a href="#sell">Sell to Us</a></li>
+            <li><a href="#story">Our Story</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Concept Status</h4>
+          <ul>
+            <li>Demo build — Phase 1</li>
+            <li>Real checkout &amp; accounts: Phase 2</li>
+          </ul>
+        </div>
+      </div>
+      <div class="foot-bottom">
+        Concept demo built for proposal purposes &middot; Placeholder items, prices and brand name &middot; Not a live shop yet
+      </div>
+    </div>
+  </footer>
+
+  <!-- Cart -->
+  <div class="cart-overlay" id="cart-overlay"></div>
+  <div class="cart-drawer" id="cart-drawer">
+    <div class="cart-head">
+      <h3>Your Basket</h3>
+      <button class="cart-close" id="cart-close" aria-label="Close cart">✕</button>
+    </div>
+    <div class="cart-items" id="cart-items">
+      <div class="cart-empty">Your basket is empty.</div>
+    </div>
+    <div class="cart-foot">
+      <div class="subtotal"><span>Subtotal</span><span id="cart-subtotal">£0.00</span></div>
+      <button class="checkout-btn" id="checkout-btn">Checkout →</button>
+      <div class="cart-note">Demo only — real checkout &amp; secure payments arrive in Phase 2</div>
+    </div>
+  </div>
+
+  <script>
+    // Mobile nav toggle
+    var menuToggle = document.getElementById('menu-toggle');
+    var mobileNav = document.getElementById('mobile-nav');
+    menuToggle.addEventListener('click', function(){
+      var open = mobileNav.classList.toggle('mobile-open');
+      menuToggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+    mobileNav.querySelectorAll('a').forEach(function(a){
+      a.addEventListener('click', function(){
+        mobileNav.classList.remove('mobile-open');
+        menuToggle.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // Category filtering (both the category strip and the filter chips)
+    var grid = document.getElementById('product-grid');
+    var cards = grid.querySelectorAll('.product-card');
+    var chips = document.querySelectorAll('.filter-chip');
+    var catCards = document.querySelectorAll('.cat-card');
+
+    function applyFilter(filter){
+      cards.forEach(function(card){
+        var cats = card.getAttribute('data-cat').split(' ');
+        card.style.display = (filter === 'all' || cats.indexOf(filter) !== -1) ? '' : 'none';
+      });
+      chips.forEach(function(chip){
+        chip.classList.toggle('active', chip.getAttribute('data-filter') === filter);
+      });
+      catCards.forEach(function(c){
+        c.classList.toggle('active', c.getAttribute('data-filter') === filter);
+      });
+      document.getElementById('shop').scrollIntoView({behavior:'smooth', block:'start'});
+    }
+
+    chips.forEach(function(chip){
+      chip.addEventListener('click', function(){ applyFilter(chip.getAttribute('data-filter')); });
+    });
+    catCards.forEach(function(c){
+      c.addEventListener('click', function(){ applyFilter(c.getAttribute('data-filter')); });
+    });
+
+    // Cart logic (client-side demo only, persisted in localStorage)
+    var CART_KEY = 'erc_cart_demo';
+    function getCart(){ try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch(e){ return []; } }
+    function saveCart(cart){ localStorage.setItem(CART_KEY, JSON.stringify(cart)); }
+
+    function renderCart(){
+      var cart = getCart();
+      var itemsEl = document.getElementById('cart-items');
+      var badge = document.getElementById('cart-badge');
+      var subtotalEl = document.getElementById('cart-subtotal');
+      var count = cart.reduce(function(sum, i){ return sum + i.qty; }, 0);
+      badge.textContent = count;
+
+      if(cart.length === 0){
+        itemsEl.innerHTML = '<div class="cart-empty">Your basket is empty.</div>';
+        subtotalEl.textContent = '£0.00';
+        return;
+      }
+
+      var subtotal = 0;
+      itemsEl.innerHTML = cart.map(function(item, idx){
+        subtotal += item.price * item.qty;
+        return '<div class="cart-line">' +
+          '<div class="ic">🏺</div>' +
+          '<div class="info"><div class="n">' + item.name + '</div><div class="p">£' + item.price.toFixed(2) + ' each</div></div>' +
+          '<div class="qty">' +
+            '<button data-idx="' + idx + '" data-action="dec">−</button>' +
+            '<span>' + item.qty + '</span>' +
+            '<button data-idx="' + idx + '" data-action="inc">+</button>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+      subtotalEl.textContent = '£' + subtotal.toFixed(2);
+
+      itemsEl.querySelectorAll('button').forEach(function(btn){
+        btn.addEventListener('click', function(){
+          var idx = parseInt(btn.getAttribute('data-idx'), 10);
+          var action = btn.getAttribute('data-action');
+          var cart = getCart();
+          if(action === 'inc'){ cart[idx].qty += 1; }
+          if(action === 'dec'){ cart[idx].qty -= 1; if(cart[idx].qty <= 0){ cart.splice(idx, 1); } }
+          saveCart(cart);
+          renderCart();
+        });
+      });
+    }
+
+    document.querySelectorAll('.add-btn').forEach(function(btn){
+      btn.addEventListener('click', function(){
+        var name = btn.getAttribute('data-name');
+        var price = parseFloat(btn.getAttribute('data-price'));
+        var cart = getCart();
+        var existing = cart.find(function(i){ return i.name === name; });
+        if(existing){ existing.qty += 1; } else { cart.push({name:name, price:price, qty:1}); }
+        saveCart(cart);
+        renderCart();
+        btn.textContent = 'Added ✓';
+        btn.classList.add('added');
+        setTimeout(function(){ btn.textContent = 'Add to Cart'; btn.classList.remove('added'); }, 1200);
+      });
+    });
+
+    var cartBtn = document.getElementById('cart-btn');
+    var cartDrawer = document.getElementById('cart-drawer');
+    var cartOverlay = document.getElementById('cart-overlay');
+    var cartClose = document.getElementById('cart-close');
+    function openCart(){ cartDrawer.classList.add('open'); cartOverlay.classList.add('open'); }
+    function closeCart(){ cartDrawer.classList.remove('open'); cartOverlay.classList.remove('open'); }
+    cartBtn.addEventListener('click', openCart);
+    cartClose.addEventListener('click', closeCart);
+    cartOverlay.addEventListener('click', closeCart);
+
+    document.getElementById('checkout-btn').addEventListener('click', function(){
+      alert('This is a concept demo — real checkout and secure payments will be added in Phase 2 of the build.');
+    });
+
+    renderCart();
+  </script>
+
+</body>
+</html>
