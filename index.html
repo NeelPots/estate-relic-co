@@ -38,10 +38,10 @@
     --muted:#9a9aa2;
   }
   *,*::before,*::after{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth;overflow-x:hidden;width:100%;}
   body{
     margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased;
+    color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden;width:100%;-webkit-font-smoothing:antialiased;
   }
   img{max-width:100%;display:block;}
   a{color:inherit;}
@@ -55,7 +55,7 @@
 
   /* Header */
   header.main{background:rgba(13,13,15,0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60;}
-  header.main .wrap{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;gap:16px;}
+  .header-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;gap:16px;}
   .logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;}
   .logo .mark{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Cinzel",serif;font-weight:600;font-size:14px;}
   .logo .name{font-family:"Cinzel",serif;font-weight:600;font-size:16px;letter-spacing:0.3px;white-space:nowrap;}
@@ -82,13 +82,39 @@
     nav.links{display:none;position:absolute;top:100%;left:0;right:0;background:var(--surface);flex-direction:column;gap:0;border-bottom:1px solid var(--line);}
     nav.links.mobile-open{display:flex;}
     nav.links a{padding:16px 20px;border-bottom:1px solid var(--line);opacity:1;}
-    header.main .wrap{position:relative;}
+    .header-top{position:relative;}
     .menu-toggle{display:inline-flex;}
   }
   @media (max-width:480px){
-    header.main .wrap{padding:12px 16px;}
+    .header-top{padding:12px 16px 10px;}
+    .search-row{padding:0 16px 12px;}
     .logo .name{font-size:14px;}
   }
+
+  /* Search bar */
+  .search-row{padding:0 20px 14px;}
+  .search-bar{
+    position:relative;display:flex;align-items:center;background:var(--surface);border:1px solid var(--line);
+    border-radius:6px;transition:border-color .2s;
+  }
+  .search-bar:focus-within{border-color:var(--gold);}
+  .search-bar .search-icon{position:absolute;left:14px;width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none;}
+  .search-bar input{
+    flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:inherit;
+    font-size:14px;padding:12px 40px 12px 40px;min-width:0;
+  }
+  .search-bar input::placeholder{color:var(--muted);}
+  .search-bar input::-webkit-search-cancel-button{display:none;}
+  .search-clear{
+    position:absolute;right:8px;width:26px;height:26px;border:none;background:var(--surface-2);color:var(--muted);
+    border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:13px;
+  }
+  .search-clear[hidden]{display:none;}
+  .search-clear:hover{color:var(--text);}
+  .search-meta{font-size:12.5px;color:var(--muted);text-align:center;margin-bottom:20px;display:none;}
+  .search-meta.show{display:block;}
+  .no-results{grid-column:1/-1;text-align:center;color:var(--muted);padding:60px 20px;font-size:14.5px;}
+  .no-results b{color:var(--text);}
 
   /* Hero */
   .hero{position:relative;padding:80px 0 90px;text-align:center;overflow:hidden;
@@ -247,7 +273,7 @@
   <div class="demo-banner">CONCEPT DEMO — placeholder items shown for design purposes, not a live shop yet</div>
 
   <header class="main">
-    <div class="wrap">
+    <div class="wrap header-top">
       <a href="#top" class="logo">
         <span class="mark">ER</span>
         <span class="name">Estate &amp; Relic Co.<small>Canvey Island · Vintage Finds</small></span>
@@ -265,6 +291,13 @@
           <span class="cart-badge" id="cart-badge">0</span>
         </button>
         <button class="menu-toggle" id="menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav"><span></span></button>
+      </div>
+    </div>
+    <div class="wrap search-row">
+      <div class="search-bar">
+        <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        <input type="search" id="search-input" placeholder="Search the collection… e.g. sword, compass, medal" aria-label="Search items">
+        <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>✕</button>
       </div>
     </div>
   </header>
@@ -310,7 +343,11 @@
         <button class="filter-chip" data-filter="clearance">Clearance</button>
       </div>
 
+      <p class="search-meta" id="search-meta"></p>
+
       <div class="product-grid" id="product-grid">
+
+        <div class="no-results" id="no-results" hidden>No items match <b id="no-results-term"></b>. Try a different search or clear the filters above.</div>
 
         <div class="product-card" data-cat="blades">
           <div class="product-img">⚔️<span class="age-tag">18+</span></div>
@@ -558,23 +595,61 @@
       });
     });
 
-    // Category filtering (both the category strip and the filter chips)
+    // Category + search filtering (category strip, filter chips, and the search bar all feed one combined filter)
     var grid = document.getElementById('product-grid');
     var cards = grid.querySelectorAll('.product-card');
     var chips = document.querySelectorAll('.filter-chip');
     var catCards = document.querySelectorAll('.cat-card');
+    var searchInput = document.getElementById('search-input');
+    var searchClear = document.getElementById('search-clear');
+    var searchMeta = document.getElementById('search-meta');
+    var noResults = document.getElementById('no-results');
+    var noResultsTerm = document.getElementById('no-results-term');
 
-    function applyFilter(filter){
+    var state = { category: 'all', search: '' };
+
+    function applyFilters(){
+      var term = state.search.trim().toLowerCase();
+      var visibleCount = 0;
+
       cards.forEach(function(card){
         var cats = card.getAttribute('data-cat').split(' ');
-        card.style.display = (filter === 'all' || cats.indexOf(filter) !== -1) ? '' : 'none';
+        var matchesCategory = state.category === 'all' || cats.indexOf(state.category) !== -1;
+        var name = card.querySelector('h3').textContent.toLowerCase();
+        var catLabel = card.querySelector('.product-cat').textContent.toLowerCase();
+        var matchesSearch = term === '' || name.indexOf(term) !== -1 || catLabel.indexOf(term) !== -1;
+        var visible = matchesCategory && matchesSearch;
+        card.style.display = visible ? '' : 'none';
+        if(visible) visibleCount++;
       });
+
       chips.forEach(function(chip){
-        chip.classList.toggle('active', chip.getAttribute('data-filter') === filter);
+        chip.classList.toggle('active', chip.getAttribute('data-filter') === state.category);
       });
       catCards.forEach(function(c){
-        c.classList.toggle('active', c.getAttribute('data-filter') === filter);
+        c.classList.toggle('active', c.getAttribute('data-filter') === state.category);
       });
+
+      searchClear.hidden = term === '';
+
+      if(term !== ''){
+        searchMeta.textContent = visibleCount + (visibleCount === 1 ? ' result' : ' results') + ' for "' + state.search.trim() + '"';
+        searchMeta.classList.add('show');
+      } else {
+        searchMeta.classList.remove('show');
+      }
+
+      if(visibleCount === 0){
+        noResults.hidden = false;
+        noResultsTerm.textContent = term !== '' ? '"' + state.search.trim() + '"' : 'this filter';
+      } else {
+        noResults.hidden = true;
+      }
+    }
+
+    function applyFilter(filter){
+      state.category = filter;
+      applyFilters();
       document.getElementById('shop').scrollIntoView({behavior:'smooth', block:'start'});
     }
 
@@ -583,6 +658,17 @@
     });
     catCards.forEach(function(c){
       c.addEventListener('click', function(){ applyFilter(c.getAttribute('data-filter')); });
+    });
+
+    searchInput.addEventListener('input', function(){
+      state.search = searchInput.value;
+      applyFilters();
+    });
+    searchClear.addEventListener('click', function(){
+      searchInput.value = '';
+      state.search = '';
+      applyFilters();
+      searchInput.focus();
     });
 
     // Cart logic (client-side demo only, persisted in localStorage)
