@@ -7,6 +7,14 @@ accounts, payments, or order storage exist yet — everything resets if the brow
 "Checkout" is intentionally a placeholder message rather than a working payment flow. This phase exists to
 agree the look, structure and category set before building the real thing.
 
+Also included in Phase 1: an **age-verification gate** on bladed/militaria items (flagged 🔞 on the product
+card) that must be confirmed before the item can be added to the basket, plus a plain-English
+`delivery-policy.html` page explaining the real-world rule it's modelling — UK law (Criminal Justice Act 1988,
+Offensive Weapons Act 2019 and later amendments) requires age verification at the point of sale and a
+signature-required delivery for bladed items sold online. This is a UI mockup only in Phase 1 — no real ID
+check runs yet. The "Sell to Us" enquiry form is wired to Netlify Forms, so it genuinely delivers submissions
+even at this stage.
+
 ## Phase 2 — Real Store Foundation
 This is where the site becomes a genuine, functioning shop rather than a mockup.
 
@@ -18,6 +26,9 @@ This is where the site becomes a genuine, functioning shop rather than a mockup.
 - **Checkout & payments**: Stripe Checkout or Stripe Payment Element. Card details are entered directly into
   Stripe's own secure form and never touch this site's server — this keeps PCI compliance scope minimal and
   avoids ever storing card numbers.
+- **Real age verification**: a genuine ID-check service (e.g. Yoti) wired into checkout for any item flagged
+  age-restricted, replacing the Phase 1 checkbox mockup. Yoti (or equivalent) has its own per-check fees, paid
+  by the business directly — separate from this project's build cost.
 - **Admin account for the owner**: a protected `/admin` area, only reachable by an account explicitly flagged
   as admin (checked on the server, not just hidden in the page). From here the owner can:
   - Add a new item for sale (title, description, price, category, condition notes, photos)

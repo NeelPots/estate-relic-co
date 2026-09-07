@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Estate &amp; Relic Co. | Vintage Finds &amp; Collectables — Canvey Island</title>
 <meta name="description" content="Estate & Relic Co. — genuine vintage collectables, militaria and curiosities rescued from house clearances across Essex. Every piece has a history.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0d0f'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='48' font-weight='700' fill='%23c9a24b' text-anchor='middle'%3EER%3C/text%3E%3C/svg%3E">
+<meta name="robots" content="noindex, nofollow">
 
 <!--
   CONCEPT DEMO NOTICE
@@ -134,6 +136,8 @@
     display:flex;align-items:center;justify-content:center;font-size:44px;position:relative;
   }
   .product-img .clearance-tag{position:absolute;top:10px;left:10px;background:var(--oxblood);color:#fff;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;padding:4px 9px;border-radius:20px;}
+  .product-img .age-tag{position:absolute;top:10px;right:10px;background:#000;border:1px solid var(--gold);color:var(--gold-light);font-size:10px;font-weight:800;letter-spacing:0.5px;padding:4px 8px;border-radius:20px;}
+  .age-note{font-size:10.5px;color:var(--muted);margin:0 0 10px;display:flex;align-items:center;gap:4px;}
   .product-body{padding:16px 16px 18px;display:flex;flex-direction:column;flex:1;}
   .product-cat{font-size:10.5px;color:var(--gold);text-transform:uppercase;letter-spacing:0.8px;font-weight:700;margin-bottom:6px;}
   .product-body h3{font-family:"Inter",sans-serif;font-size:14.5px;font-weight:700;margin:0 0 10px;color:var(--text);flex:1;}
@@ -216,6 +220,26 @@
   .cart-foot .checkout-btn{width:100%;background:var(--gold);color:#1a1204;border:none;padding:14px;font-weight:700;font-size:14.5px;cursor:pointer;border-radius:3px;}
   .cart-foot .checkout-btn:hover{background:var(--gold-light);}
   .cart-note{font-size:11.5px;color:var(--muted);text-align:center;margin-top:10px;}
+
+  /* Age verification modal */
+  .age-modal{
+    position:fixed;top:50%;left:50%;transform:translate(-50%,-50%) scale(0.96);width:420px;max-width:92vw;
+    background:var(--surface);border:1px solid var(--gold-dark);border-radius:8px;padding:28px;z-index:101;
+    box-shadow:0 30px 80px rgba(0,0,0,0.6);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s;
+  }
+  .age-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);}
+  .age-modal-head{display:inline-block;background:var(--oxblood);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;padding:4px 10px;border-radius:20px;margin-bottom:14px;}
+  .age-modal h3{font-family:"Cinzel",serif;font-size:17px;margin:0 0 12px;color:#fff;}
+  .age-modal p{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.55;}
+  .age-modal p.age-modal-demo{color:var(--gold-light);font-size:12px;font-style:italic;}
+  .age-confirm{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin:14px 0 18px;cursor:pointer;}
+  .age-confirm input{width:16px;height:16px;accent-color:var(--gold);flex-shrink:0;}
+  .age-modal-actions{display:flex;gap:10px;}
+  .age-modal-actions button{flex:1;padding:12px;font-weight:700;font-size:13.5px;border-radius:3px;cursor:pointer;border:1px solid transparent;}
+  .btn-ghost-dark{background:transparent;border-color:var(--line) !important;color:var(--text);}
+  .btn-ghost-dark:hover{background:var(--surface-2);}
+  .age-modal .btn-primary:disabled{opacity:0.4;cursor:not-allowed;}
+  #age-overlay{z-index:100;}
 </style>
 </head>
 <body>
@@ -232,6 +256,7 @@
         <a href="#shop">Shop</a>
         <a href="#story">Our Story</a>
         <a href="#sell">Sell to Us</a>
+        <a href="delivery-policy.html">Delivery &amp; Age Checks</a>
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
@@ -288,42 +313,46 @@
       <div class="product-grid" id="product-grid">
 
         <div class="product-card" data-cat="blades">
-          <div class="product-img">⚔️</div>
+          <div class="product-img">⚔️<span class="age-tag">18+</span></div>
           <div class="product-body">
             <div class="product-cat">Militaria &amp; Blades</div>
             <h3>Ceremonial Officer's Dress Sword</h3>
             <div class="product-price"><span class="now">£145.00</span></div>
-            <button class="add-btn" data-name="Ceremonial Officer's Dress Sword" data-price="145.00">Add to Cart</button>
+            <div class="age-note">🔞 ID required on delivery</div>
+            <button class="add-btn" data-name="Ceremonial Officer's Dress Sword" data-price="145.00" data-age-restricted="true">Add to Cart</button>
           </div>
         </div>
 
         <div class="product-card" data-cat="blades">
-          <div class="product-img">🗡️</div>
+          <div class="product-img">🗡️<span class="age-tag">18+</span></div>
           <div class="product-body">
             <div class="product-cat">Militaria &amp; Blades</div>
             <h3>Victorian-Style Cavalry Sabre (Replica)</h3>
             <div class="product-price"><span class="now">£189.00</span></div>
-            <button class="add-btn" data-name="Victorian-Style Cavalry Sabre (Replica)" data-price="189.00">Add to Cart</button>
+            <div class="age-note">🔞 ID required on delivery</div>
+            <button class="add-btn" data-name="Victorian-Style Cavalry Sabre (Replica)" data-price="189.00" data-age-restricted="true">Add to Cart</button>
           </div>
         </div>
 
         <div class="product-card" data-cat="blades clearance">
-          <div class="product-img">🔪<span class="clearance-tag">Sale</span></div>
+          <div class="product-img">🔪<span class="clearance-tag">Sale</span><span class="age-tag">18+</span></div>
           <div class="product-body">
             <div class="product-cat">Militaria &amp; Blades</div>
             <h3>WWII-Era Trench Dagger (Replica)</h3>
             <div class="product-price"><span class="now">£59.00</span><span class="was">£79.00</span></div>
-            <button class="add-btn" data-name="WWII-Era Trench Dagger (Replica)" data-price="59.00">Add to Cart</button>
+            <div class="age-note">🔞 ID required on delivery</div>
+            <button class="add-btn" data-name="WWII-Era Trench Dagger (Replica)" data-price="59.00" data-age-restricted="true">Add to Cart</button>
           </div>
         </div>
 
         <div class="product-card" data-cat="blades">
-          <div class="product-img">🎴</div>
+          <div class="product-img">🎴<span class="age-tag">18+</span></div>
           <div class="product-body">
             <div class="product-cat">Militaria &amp; Blades</div>
             <h3>Ornamental Katana Display Set</h3>
             <div class="product-price"><span class="now">£95.00</span></div>
-            <button class="add-btn" data-name="Ornamental Katana Display Set" data-price="95.00">Add to Cart</button>
+            <div class="age-note">🔞 ID required on delivery</div>
+            <button class="add-btn" data-name="Ornamental Katana Display Set" data-price="95.00" data-age-restricted="true">Add to Cart</button>
           </div>
         </div>
 
@@ -431,11 +460,14 @@
           <h2>Sell Your Item to Us</h2>
           <p>Militaria, vintage decor, coins, toys or curiosities — tell us what you've got and we'll get back to you with a fair offer. No obligation.</p>
         </div>
-        <form class="sell-form">
-          <div class="field"><label>Name</label><input type="text" placeholder="Your name" required></div>
-          <div class="field"><label>Phone or Email</label><input type="text" placeholder="Best way to reach you" required></div>
-          <div class="field"><label>Item Description</label><textarea rows="4" placeholder="Tell us what you'd like to sell"></textarea></div>
+        <form class="sell-form" name="sell-enquiry" method="POST" data-netlify="true" netlify-honeypot="company" id="sell-form">
+          <input type="hidden" name="form-name" value="sell-enquiry">
+          <p style="position:absolute;left:-9999px;" aria-hidden="true"><label>Don't fill this out if you're human: <input name="company" tabindex="-1" autocomplete="off"></label></p>
+          <div class="field"><label>Name</label><input type="text" name="name" placeholder="Your name" required></div>
+          <div class="field"><label>Phone or Email</label><input type="text" name="contact" placeholder="Best way to reach you" required></div>
+          <div class="field"><label>Item Description</label><textarea rows="4" name="message" placeholder="Tell us what you'd like to sell"></textarea></div>
           <button type="submit">Send Enquiry →</button>
+          <div id="sell-form-status" style="display:none;margin-top:14px;padding:12px 14px;border-radius:4px;font-size:13.5px;font-weight:600;"></div>
         </form>
       </div>
     </div>
@@ -460,6 +492,7 @@
             <li><a href="#shop">Browse Collection</a></li>
             <li><a href="#sell">Sell to Us</a></li>
             <li><a href="#story">Our Story</a></li>
+            <li><a href="delivery-policy.html">Delivery &amp; Age-Restricted Items</a></li>
           </ul>
         </div>
         <div>
@@ -475,6 +508,23 @@
       </div>
     </div>
   </footer>
+
+  <!-- Age verification gate -->
+  <div class="cart-overlay" id="age-overlay"></div>
+  <div class="age-modal" id="age-modal" role="dialog" aria-modal="true" aria-labelledby="age-modal-title">
+    <div class="age-modal-head">🔞 Age-Restricted Item</div>
+    <h3 id="age-modal-title">This item requires age verification</h3>
+    <p>UK law (the Offensive Weapons Act 2019) requires bladed items bought online to be delivered only after
+       confirming the buyer is 18 or over. In the real store, this is checked with an ID-verification service
+       (e.g. Yoti) at checkout, and again by the courier at your door with a signature.</p>
+    <p class="age-modal-demo">This is a concept demo, so no real ID check runs here — this screen shows how it
+       will work once the real store is built.</p>
+    <label class="age-confirm"><input type="checkbox" id="age-confirm-check"> I confirm I am 18 years of age or over</label>
+    <div class="age-modal-actions">
+      <button class="btn-ghost-dark" id="age-cancel">Cancel</button>
+      <button class="btn-primary" id="age-confirm-btn" disabled>Confirm &amp; Add to Basket</button>
+    </div>
+  </div>
 
   <!-- Cart -->
   <div class="cart-overlay" id="cart-overlay"></div>
@@ -558,8 +608,8 @@
       itemsEl.innerHTML = cart.map(function(item, idx){
         subtotal += item.price * item.qty;
         return '<div class="cart-line">' +
-          '<div class="ic">🏺</div>' +
-          '<div class="info"><div class="n">' + item.name + '</div><div class="p">£' + item.price.toFixed(2) + ' each</div></div>' +
+          '<div class="ic">' + (item.age ? '🔞' : '🏺') + '</div>' +
+          '<div class="info"><div class="n">' + item.name + '</div><div class="p">£' + item.price.toFixed(2) + ' each' + (item.age ? ' · ID required on delivery' : '') + '</div></div>' +
           '<div class="qty">' +
             '<button data-idx="' + idx + '" data-action="dec">−</button>' +
             '<span>' + item.qty + '</span>' +
@@ -582,18 +632,59 @@
       });
     }
 
+    function addToCart(name, price, ageRestricted){
+      var cart = getCart();
+      var existing = cart.find(function(i){ return i.name === name; });
+      if(existing){ existing.qty += 1; } else { cart.push({name:name, price:price, qty:1, age:!!ageRestricted}); }
+      saveCart(cart);
+      renderCart();
+    }
+
+    // Age verification gate
+    var AGE_KEY = 'erc_age_verified_demo';
+    var ageOverlay = document.getElementById('age-overlay');
+    var ageModal = document.getElementById('age-modal');
+    var ageCheck = document.getElementById('age-confirm-check');
+    var ageConfirmBtn = document.getElementById('age-confirm-btn');
+    var ageCancelBtn = document.getElementById('age-cancel');
+    var pendingAgeItem = null;
+
+    function openAgeModal(){ ageModal.classList.add('open'); ageOverlay.classList.add('open'); }
+    function closeAgeModal(){
+      ageModal.classList.remove('open'); ageOverlay.classList.remove('open');
+      ageCheck.checked = false; ageConfirmBtn.disabled = true; pendingAgeItem = null;
+    }
+    ageCheck.addEventListener('change', function(){ ageConfirmBtn.disabled = !ageCheck.checked; });
+    ageCancelBtn.addEventListener('click', closeAgeModal);
+    ageOverlay.addEventListener('click', closeAgeModal);
+    function flashAdded(btn){
+      btn.textContent = 'Added ✓';
+      btn.classList.add('added');
+      setTimeout(function(){ btn.textContent = 'Add to Cart'; btn.classList.remove('added'); }, 1200);
+    }
+
+    ageConfirmBtn.addEventListener('click', function(){
+      if(!ageCheck.checked || !pendingAgeItem) return;
+      sessionStorage.setItem(AGE_KEY, 'true');
+      addToCart(pendingAgeItem.name, pendingAgeItem.price, true);
+      flashAdded(pendingAgeItem.btn);
+      closeAgeModal();
+    });
+
     document.querySelectorAll('.add-btn').forEach(function(btn){
       btn.addEventListener('click', function(){
         var name = btn.getAttribute('data-name');
         var price = parseFloat(btn.getAttribute('data-price'));
-        var cart = getCart();
-        var existing = cart.find(function(i){ return i.name === name; });
-        if(existing){ existing.qty += 1; } else { cart.push({name:name, price:price, qty:1}); }
-        saveCart(cart);
-        renderCart();
-        btn.textContent = 'Added ✓';
-        btn.classList.add('added');
-        setTimeout(function(){ btn.textContent = 'Add to Cart'; btn.classList.remove('added'); }, 1200);
+        var ageRestricted = btn.getAttribute('data-age-restricted') === 'true';
+
+        if(ageRestricted && sessionStorage.getItem(AGE_KEY) !== 'true'){
+          pendingAgeItem = {name:name, price:price, btn:btn};
+          openAgeModal();
+          return;
+        }
+
+        addToCart(name, price, ageRestricted);
+        flashAdded(btn);
       });
     });
 
@@ -608,8 +699,45 @@
     cartOverlay.addEventListener('click', closeCart);
 
     document.getElementById('checkout-btn').addEventListener('click', function(){
-      alert('This is a concept demo — real checkout and secure payments will be added in Phase 2 of the build.');
+      var cart = getCart();
+      var hasAgeItem = cart.some(function(i){ return i.age; });
+      var msg = 'This is a concept demo — real checkout and secure payments will be added in Phase 2 of the build.';
+      if(hasAgeItem){
+        msg += '\n\nYour basket contains an age-restricted item. In the real store, checkout would require ID verification and the order would be sent via a signature-required courier — see our Age-Restricted Items policy for details.';
+      }
+      alert(msg);
     });
+
+    var sellForm = document.getElementById('sell-form');
+    if(sellForm){
+      sellForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var statusEl = document.getElementById('sell-form-status');
+        var btn = sellForm.querySelector('button[type="submit"]');
+        var originalBtnText = btn.textContent;
+        btn.disabled = true;
+        btn.textContent = 'Sending...';
+        var data = new FormData(sellForm);
+        fetch('/', { method: 'POST', body: new URLSearchParams(data).toString(), headers: {'Content-Type':'application/x-www-form-urlencoded'} })
+          .then(function(){
+            statusEl.style.display = 'block';
+            statusEl.style.background = '#20301f';
+            statusEl.style.color = '#a9d9a0';
+            statusEl.textContent = "Thanks — we'll take a look and get back to you.";
+            sellForm.reset();
+            btn.textContent = originalBtnText;
+            btn.disabled = false;
+          })
+          .catch(function(){
+            statusEl.style.display = 'block';
+            statusEl.style.background = '#3a1f1f';
+            statusEl.style.color = '#e0a0a0';
+            statusEl.textContent = "Something went wrong sending that — please try again.";
+            btn.textContent = originalBtnText;
+            btn.disabled = false;
+          });
+      });
+    }
 
     renderCart();
   </script>
