@@ -7,6 +7,15 @@
 <meta name="description" content="Estate & Relic Co. — genuine vintage collectables, militaria and curiosities rescued from house clearances across Essex. Every piece has a history.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' fill='%230d0d0f'/%3E%3Ctext x='50' y='68' font-family='Georgia,serif' font-size='48' font-weight='700' fill='%23c9a24b' text-anchor='middle'%3EER%3C/text%3E%3C/svg%3E">
 <meta name="robots" content="noindex, nofollow">
+<script>
+  (function(){
+    try {
+      var saved = localStorage.getItem('erc_theme');
+      var theme = saved || (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
+      document.documentElement.setAttribute('data-theme', theme);
+    } catch(e){}
+  })();
+</script>
 
 <!--
   CONCEPT DEMO NOTICE
@@ -36,12 +45,38 @@
     --oxblood-light:#b34848;
     --text:#ececeb;
     --muted:#9a9aa2;
+    --header-bg:rgba(13,13,15,0.92);
+    --footer-bg:#000000;
+    --footer-text:#8a8a92;
+    --footer-text-2:#b5b5bb;
+    --footer-line:#65656b;
+    --overlay:rgba(0,0,0,0.6);
+  }
+  :root[data-theme="light"]{
+    --bg:#faf7f0;
+    --surface:#ffffff;
+    --surface-2:#f1ead8;
+    --line:#e2d8c1;
+    --gold:#a9782f;
+    --gold-light:#c99a4a;
+    --gold-dark:#7e5a22;
+    --oxblood:#8a3232;
+    --oxblood-light:#a94040;
+    --text:#211d16;
+    --muted:#726b5a;
+    --header-bg:rgba(250,247,240,0.94);
+    --footer-bg:#efe8d6;
+    --footer-text:#6b6455;
+    --footer-text-2:#484236;
+    --footer-line:#c9bfa4;
+    --overlay:rgba(20,16,8,0.45);
   }
   *,*::before,*::after{box-sizing:border-box;}
   html{scroll-behavior:smooth;overflow-x:hidden;width:100%;}
   body{
     margin:0;font-family:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
     color:var(--text);background:var(--bg);line-height:1.6;overflow-x:hidden;width:100%;-webkit-font-smoothing:antialiased;
+    transition:background .2s,color .2s;
   }
   img{max-width:100%;display:block;}
   a{color:inherit;}
@@ -54,23 +89,29 @@
   .demo-banner{background:var(--oxblood);color:#fff;font-size:12.5px;font-weight:600;text-align:center;padding:8px 16px;}
 
   /* Header */
-  header.main{background:rgba(13,13,15,0.92);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60;}
+  header.main{background:var(--header-bg);backdrop-filter:blur(6px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:60;transition:background .2s;}
   .header-top{display:flex;align-items:center;justify-content:space-between;padding:16px 20px 12px;gap:16px;}
-  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:0;}
-  .logo .mark{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Cinzel",serif;font-weight:600;font-size:14px;}
-  .logo .name{font-family:"Cinzel",serif;font-weight:600;font-size:16px;letter-spacing:0.3px;white-space:nowrap;}
+  .logo{display:flex;align-items:center;gap:11px;text-decoration:none;flex-shrink:1;min-width:0;}
+  .logo .mark{width:40px;height:40px;border:1px solid var(--gold);color:var(--gold);display:flex;align-items:center;justify-content:center;font-family:"Cinzel",serif;font-weight:600;font-size:14px;flex-shrink:0;}
+  .logo .name{font-family:"Cinzel",serif;font-weight:600;font-size:16px;letter-spacing:0.3px;min-width:0;}
   .logo .name small{display:block;font-family:"Inter",sans-serif;font-weight:500;font-size:9.5px;color:var(--muted);letter-spacing:1.5px;text-transform:uppercase;margin-top:2px;}
 
   nav.links{display:flex;gap:28px;font-size:13.5px;font-weight:600;letter-spacing:0.3px;}
   nav.links a{text-decoration:none;color:var(--text);opacity:0.85;transition:opacity .2s,color .2s;}
   nav.links a:hover{opacity:1;color:var(--gold-light);}
 
-  .header-actions{display:flex;align-items:center;gap:14px;flex-shrink:0;}
-  .cart-btn{position:relative;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:3px;}
+  .header-actions{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+  .theme-toggle{width:40px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:3px;flex-shrink:0;transition:background .2s,border-color .2s,color .2s;}
+  .theme-toggle:hover{border-color:var(--gold);color:var(--gold-light);}
+  .theme-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;}
+  .theme-toggle .icon-moon{display:none;}
+  :root[data-theme="light"] .theme-toggle .icon-sun{display:none;}
+  :root[data-theme="light"] .theme-toggle .icon-moon{display:block;}
+  .cart-btn{position:relative;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;border-radius:3px;flex-shrink:0;}
   .cart-btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.6;}
   .cart-badge{position:absolute;top:-7px;right:-7px;background:var(--gold);color:#1a1204;font-size:10.5px;font-weight:800;width:18px;height:18px;border-radius:50%;display:flex;align-items:center;justify-content:center;}
 
-  .menu-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:3px;align-items:center;justify-content:center;cursor:pointer;}
+  .menu-toggle{display:none;width:40px;height:40px;border:1px solid var(--line);background:var(--surface);border-radius:3px;align-items:center;justify-content:center;cursor:pointer;flex-shrink:0;}
   .menu-toggle span,.menu-toggle span::before,.menu-toggle span::after{content:"";display:block;width:16px;height:2px;background:var(--text);position:relative;transition:transform .2s,opacity .2s;}
   .menu-toggle span::before{position:absolute;top:-6px;}
   .menu-toggle span::after{position:absolute;top:6px;}
@@ -98,10 +139,16 @@
     border-radius:6px;transition:border-color .2s;
   }
   .search-bar:focus-within{border-color:var(--gold);}
-  .search-bar .search-icon{position:absolute;left:14px;width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2;pointer-events:none;}
+  .search-icon-btn{
+    position:absolute;left:4px;top:50%;transform:translateY(-50%);width:32px;height:32px;border:none;
+    background:transparent;cursor:pointer;display:flex;align-items:center;justify-content:center;
+    color:var(--muted);border-radius:50%;transition:color .2s,background .2s;
+  }
+  .search-icon-btn:hover, .search-icon-btn:focus-visible{color:var(--gold-light);background:var(--surface-2);}
+  .search-bar .search-icon{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:2;pointer-events:none;}
   .search-bar input{
     flex:1;background:transparent;border:none;outline:none;color:var(--text);font-family:inherit;
-    font-size:14px;padding:12px 40px 12px 40px;min-width:0;
+    font-size:14px;padding:12px 40px 12px 44px;min-width:0;
   }
   .search-bar input::placeholder{color:var(--muted);}
   .search-bar input::-webkit-search-cancel-button{display:none;}
@@ -121,7 +168,7 @@
     background:radial-gradient(ellipse at 50% -10%, rgba(201,162,75,0.14), transparent 55%), var(--bg);
     border-bottom:1px solid var(--line);
   }
-  .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.2;margin:0 0 18px;font-weight:600;color:#fff;}
+  .hero h1{font-size:clamp(30px,5vw,50px);line-height:1.2;margin:0 0 18px;font-weight:600;color:var(--text);}
   .hero h1 em{font-style:normal;color:var(--gold-light);}
   .hero p{color:var(--muted);max-width:560px;margin:0 auto 30px;font-size:16px;}
   .hero-ctas{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
@@ -129,7 +176,7 @@
   .btn:hover{transform:translateY(-1px);}
   .btn-primary{background:var(--gold);color:#1a1204;}
   .btn-primary:hover{background:var(--gold-light);}
-  .btn-ghost{border-color:var(--line);color:#fff;background:transparent;}
+  .btn-ghost{border-color:var(--line);color:var(--text);background:transparent;}
   .btn-ghost:hover{background:var(--surface);}
 
   /* Category strip */
@@ -147,7 +194,7 @@
   /* Shop section */
   section{padding:64px 0;}
   .section-head{max-width:640px;margin:0 auto 36px;text-align:center;}
-  .section-head h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px;font-weight:600;color:#fff;}
+  .section-head h2{font-size:clamp(24px,3vw,32px);margin:0 0 10px;font-weight:600;color:var(--text);}
   .section-head p{color:var(--muted);margin:0;font-size:14.5px;}
 
   .product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;}
@@ -168,7 +215,7 @@
   .product-cat{font-size:10.5px;color:var(--gold);text-transform:uppercase;letter-spacing:0.8px;font-weight:700;margin-bottom:6px;}
   .product-body h3{font-family:"Inter",sans-serif;font-size:14.5px;font-weight:700;margin:0 0 10px;color:var(--text);flex:1;}
   .product-price{display:flex;align-items:baseline;gap:8px;margin-bottom:12px;}
-  .product-price .now{font-family:"Cinzel",serif;font-size:17px;font-weight:600;color:#fff;}
+  .product-price .now{font-family:"Cinzel",serif;font-size:17px;font-weight:600;color:var(--text);}
   .product-price .was{font-size:12.5px;color:var(--muted);text-decoration:line-through;}
   .add-btn{
     width:100%;background:transparent;border:1px solid var(--gold);color:var(--gold-light);font-weight:700;
@@ -186,7 +233,7 @@
   /* Story */
   .story-wrap{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
   @media (max-width:860px){ .story-wrap{grid-template-columns:1fr;} }
-  .story-copy h2{font-size:clamp(24px,3vw,30px);margin:0 0 14px;font-weight:600;color:#fff;}
+  .story-copy h2{font-size:clamp(24px,3vw,30px);margin:0 0 14px;font-weight:600;color:var(--text);}
   .story-copy p{color:var(--muted);font-size:15px;margin:0 0 14px;}
   .story-visual{
     background:var(--surface);border:1px solid var(--line);border-radius:6px;padding:40px;text-align:center;font-size:64px;
@@ -195,7 +242,7 @@
   /* Sell to us */
   .sell-wrap{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:40px;display:grid;grid-template-columns:1fr 1fr;gap:40px;}
   @media (max-width:860px){ .sell-wrap{grid-template-columns:1fr;padding:28px;} }
-  .sell-copy h2{font-size:24px;margin:0 0 12px;font-weight:600;color:#fff;}
+  .sell-copy h2{font-size:24px;margin:0 0 12px;font-weight:600;color:var(--text);}
   .sell-copy p{color:var(--muted);font-size:14.5px;margin:0;}
   .sell-form label{display:block;font-size:11.5px;font-weight:700;text-transform:uppercase;letter-spacing:0.6px;color:var(--muted);margin-bottom:6px;}
   .sell-form .field{margin-bottom:14px;}
@@ -207,22 +254,22 @@
   .sell-form button:hover{background:var(--gold-light);}
 
   /* Footer */
-  footer{background:#000;color:#8a8a92;padding:44px 0 24px;font-size:13px;border-top:1px solid var(--line);}
+  footer{background:var(--footer-bg);color:var(--footer-text);padding:44px 0 24px;font-size:13px;border-top:1px solid var(--line);transition:background .2s,color .2s;}
   .foot-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:32px;margin-bottom:28px;}
   @media (max-width:760px){ .foot-grid{grid-template-columns:1fr;gap:24px;} }
-  footer h4{color:#fff;font-family:"Cinzel",serif;font-size:13px;letter-spacing:0.5px;margin:0 0 14px;font-weight:600;}
+  footer h4{color:var(--text);font-family:"Cinzel",serif;font-size:13px;letter-spacing:0.5px;margin:0 0 14px;font-weight:600;}
   footer ul{list-style:none;padding:0;margin:0;}
   footer li{margin-bottom:8px;}
-  footer a{text-decoration:none;color:#b5b5bb;}
+  footer a{text-decoration:none;color:var(--footer-text-2);}
   footer a:hover{color:var(--gold-light);}
   .social-icons{display:flex;gap:10px;margin-top:14px;}
   .social-icons a{width:34px;height:34px;border-radius:50%;border:1px solid var(--line);display:flex;align-items:center;justify-content:center;transition:background .2s,border-color .2s,color .2s;}
   .social-icons a:hover{background:var(--gold);border-color:var(--gold);color:#1a1204;}
   .social-icons svg{width:15px;height:15px;fill:currentColor;}
-  .foot-bottom{border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:#65656b;text-align:center;}
+  .foot-bottom{border-top:1px solid var(--line);padding-top:18px;font-size:11.5px;color:var(--footer-line);text-align:center;}
 
   /* Cart drawer */
-  .cart-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s;}
+  .cart-overlay{position:fixed;inset:0;background:var(--overlay);z-index:90;opacity:0;pointer-events:none;transition:opacity .25s;}
   .cart-overlay.open{opacity:1;pointer-events:auto;}
   .cart-drawer{
     position:fixed;top:0;right:0;bottom:0;width:380px;max-width:92vw;background:var(--surface);z-index:91;
@@ -255,7 +302,7 @@
   }
   .age-modal.open{opacity:1;pointer-events:auto;transform:translate(-50%,-50%) scale(1);}
   .age-modal-head{display:inline-block;background:var(--oxblood);color:#fff;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:0.5px;padding:4px 10px;border-radius:20px;margin-bottom:14px;}
-  .age-modal h3{font-family:"Cinzel",serif;font-size:17px;margin:0 0 12px;color:#fff;}
+  .age-modal h3{font-family:"Cinzel",serif;font-size:17px;margin:0 0 12px;color:var(--text);}
   .age-modal p{font-size:13px;color:var(--muted);margin:0 0 12px;line-height:1.55;}
   .age-modal p.age-modal-demo{color:var(--gold-light);font-size:12px;font-style:italic;}
   .age-confirm{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:4px;padding:12px 14px;margin:14px 0 18px;cursor:pointer;}
@@ -286,6 +333,10 @@
         <a href="#contact">Contact</a>
       </nav>
       <div class="header-actions">
+        <button class="theme-toggle" id="theme-toggle" aria-label="Switch to light mode">
+          <svg class="icon-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 0 0 10.5 10.5z"/></svg>
+        </button>
         <button class="cart-btn" id="cart-btn" aria-label="Open cart">
           <svg viewBox="0 0 24 24"><path d="M3 4h2l2.4 12.2a2 2 0 0 0 2 1.6h7.6a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9" cy="20" r="1"/><circle cx="18" cy="20" r="1"/></svg>
           <span class="cart-badge" id="cart-badge">0</span>
@@ -294,11 +345,13 @@
       </div>
     </div>
     <div class="wrap search-row">
-      <div class="search-bar">
-        <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-        <input type="search" id="search-input" placeholder="Search the collection… e.g. sword, compass, medal" aria-label="Search items">
+      <form class="search-bar" id="search-form" role="search">
+        <button type="submit" class="search-icon-btn" aria-label="Search">
+          <svg class="search-icon" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </button>
+        <input type="search" id="search-input" placeholder="Search the collection… e.g. sword, compass, medal" aria-label="Search items" enterkeyhint="search">
         <button type="button" class="search-clear" id="search-clear" aria-label="Clear search" hidden>✕</button>
-      </div>
+      </form>
     </div>
   </header>
 
@@ -581,6 +634,21 @@
   </div>
 
   <script>
+    // Theme toggle (light/dark), persisted; initial theme already set inline in <head> to avoid a flash
+    var themeToggle = document.getElementById('theme-toggle');
+    function updateThemeButtonLabel(){
+      var isLight = document.documentElement.getAttribute('data-theme') === 'light';
+      themeToggle.setAttribute('aria-label', isLight ? 'Switch to dark mode' : 'Switch to light mode');
+    }
+    updateThemeButtonLabel();
+    themeToggle.addEventListener('click', function(){
+      var current = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+      var next = current === 'dark' ? 'light' : 'dark';
+      document.documentElement.setAttribute('data-theme', next);
+      try { localStorage.setItem('erc_theme', next); } catch(e){}
+      updateThemeButtonLabel();
+    });
+
     // Mobile nav toggle
     var menuToggle = document.getElementById('menu-toggle');
     var mobileNav = document.getElementById('mobile-nav');
@@ -669,6 +737,18 @@
       state.search = '';
       applyFilters();
       searchInput.focus();
+    });
+
+    // Pressing Enter or tapping the magnifying-glass jumps straight to the results,
+    // since the search bar lives in the sticky header and the grid can be off-screen —
+    // without this, typing looks like it "does nothing" even though it's already filtering live.
+    var searchForm = document.getElementById('search-form');
+    searchForm.addEventListener('submit', function(e){
+      e.preventDefault();
+      state.search = searchInput.value;
+      applyFilters();
+      searchInput.blur();
+      document.getElementById('shop').scrollIntoView({behavior:'smooth', block:'start'});
     });
 
     // Cart logic (client-side demo only, persisted in localStorage)
